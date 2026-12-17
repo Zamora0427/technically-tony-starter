@@ -1,0 +1,12 @@
+name: Feature request
+description: Who needs this, current workaround and acceptance criteria
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. Keep security reports private.
+  - type: textarea
+    id: details
+    attributes:
+      label: Who needs this, current workaround and acceptance criteria
+    validations:
+      required: true

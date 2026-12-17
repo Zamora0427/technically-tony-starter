@@ -1,0 +1,15 @@
+{
+  "project": "Campaign example",
+  "repository": "campaign-example",
+  "description": "Extract campaign fields from synthetic links.",
+  "product": "Campaign example",
+  "tagline": "Understand the first click.",
+  "author": "Example Developer",
+  "website": "https://example.com/",
+  "docs": "https://example.com/docs",
+  "stack": "Node.js 24",
+  "license": "UNLICENSED",
+  "header": "assets/banner.png",
+  "logo": "assets/logo.svg",
+  "preview": "assets/social-preview.png"
+}
