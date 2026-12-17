@@ -10,6 +10,7 @@
   "stack": "Node.js 24",
   "license": "UNLICENSED",
   "header": "assets/banner.png",
-  "logo": "assets/logo.svg",
+  "logo": "assets/architecture.png",
   "preview": "assets/social-preview.png"
 }
+

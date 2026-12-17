@@ -80,7 +80,7 @@ ${c.description}
 
 ${c.author} · ${c.repository} · ${c.stack}
 
-[Website](${c.website}) · [Documentation](${c.docs}) · [Logo](${c.logo}) · [Social preview](${c.preview})
+[Website](${c.website}) · [Documentation](${c.docs}) · [Brand placeholder](${c.logo}) · [Social preview](${c.preview})
 
 [Run the starter demo](STARTER.md) · [Security](SECURITY.md)
 
@@ -88,3 +88,4 @@ License selection for new work — ${c.license}. Confirm rights and supply appli
 `,
   );
 }
+
