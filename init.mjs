@@ -8,6 +8,19 @@ import {
 } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
+import { createHash } from "node:crypto";
+
+// Pin the reviewed guide, including the body. Git may check it out with CRLF.
+const guideDigest = "6938a2f476b0825267cfce53cf53eabaec340b8b605ddb3af144cd85f80a02d8";
+
+function freshTemplate() {
+  const stat = path => lstatSync(path, { throwIfNoEntry: false });
+  if (stat("project.json") || stat("STARTER.md")) return false;
+  const guide = stat("README.md");
+  if (!guide?.isFile() || guide.nlink !== 1) return false;
+  const body = readFileSync("README.md", "utf8").replaceAll("\r\n", "\n");
+  return createHash("sha256").update(body).digest("hex") === guideDigest;
+}
 
 export function validate(input) {
   const out = {};
@@ -53,14 +66,7 @@ if (
       readFileSync(process.argv[2] || "examples/project.json", "utf8"),
     ),
   );
-  if (
-    existsSync("project.json") ||
-    existsSync("STARTER.md") ||
-    !lstatSync("README.md").isFile() ||
-    !readFileSync("README.md", "utf8").startsWith(
-      "![Technically Tony • Marketing project starter]",
-    )
-  )
+  if (!freshTemplate())
     throw Error("Start in a fresh template root");
   for (const k of ["logo", "header", "preview"])
     if (!existsSync(c[k])) throw Error("Missing " + k);
